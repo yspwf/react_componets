@@ -1,0 +1,163 @@
+@import '../variables.scss';
+
+
+$type:('success', 'primary', 'danger', 'warning', 'info', 'default');
+
+@function typeFunction($t) {
+  @if $t==success {
+    @return $color-success
+  }
+
+  @else if $t==primary {
+    @return $color-primary
+  }
+
+  @else if $t==info {
+    @return $color-info
+  }
+
+  @else if $t==danger {
+    @return $color-danger
+  }
+
+  @else if $t==warning {
+    @return $color-warning
+  }
+
+  @return $color-primary
+}
+
+@function typeDisabledFunction($t) {
+  @if $t==success {
+    @return $color-success-light2
+  }
+
+  @else if $t==primary {
+    @return $color-primary-light2
+  }
+
+  @else if $t==info {
+    @return $color-info-light2
+  }
+
+  @else if $t==danger {
+    @return $color-danger-light2
+  }
+
+  @else if $t==warning {
+    @return $color-warning-light2
+  }
+
+  @return $color-primary-light2
+}
+
+.tb-checkbox {
+  display: inline-block;
+
+  label {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+  }
+}
+
+@each $t in $type {
+  .checkbox-type_#{$t} {
+    width: 20px;
+    height: 20px;
+    display: inline-block;
+    text-align: center;
+    vertical-align: baseline;
+    // line-height: 1.54rem;
+    position: relative;
+    outline: none;
+    -webkit-appearance: none;
+    border: 1px solid #fff;
+    -webkit-tab-highlight-color: rgba(0, 0, 0, 0);
+    color: #fff;
+    background: #fff;
+    margin-right: 3px;
+  }
+
+  .checkbox-type_#{$t}:checked+span {
+    color: typeFunction($t);
+    cursor: pointer;
+  }
+
+  .checkbox-type_#{$t}::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: #fff;
+    width: 75%;
+    height: 75%;
+    border: 1px solid $color-text-placeholder;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  .checkbox-type_#{$t}:checked::before {
+    content: "\2713";
+    background-color: typeFunction($t);
+    border: 1px solid typeFunction($t);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 75%;
+    color: #fff;
+    cursor: pointer;
+  }
+
+  //   .checkbox-type_#{$t}.is-indeterminate::before {
+  //     background-color: typeFunction($t);
+  //     // border: 1px solid typeFunction($t);
+  //     width: 75%;
+  //     padding: 10px;
+  //     box-sizing: border-box;
+  //     position: absolute;
+  //     top: 0;
+  //     left: 0;
+  //     color: #fff;
+  //     cursor: pointer;
+  //   }
+
+  .checkbox-type_#{$t}.is-indeterminate:after {
+    content: "";
+    width: 45%;
+    height: 45%;
+    text-align: center;
+    background-color: typeFunction($t);
+    display: block;
+    position: absolute;
+    top: 20%;
+    left: 20%;
+    cursor: pointer;
+  }
+
+
+
+  .checkbox-type_#{$t}.is-disabled:checked::before {
+    content: "\2713";
+    background-color: $color-disabled-bg;
+    border: 1px solid $color-disabled-border;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 75%;
+    color: $color-text-primary;
+    cursor: pointer;
+  }
+
+  .checkbox-type_#{$t}.is-disabled:before {
+    background-color: $color-disabled-bg;
+    border: 1px solid $color-disabled-border;
+    cursor: not-allowed;
+  }
+
+  .checkbox-type_#{$t}.is-disabled+span {
+    color: $color-text-disabled;
+    cursor: not-allowed;
+  }
+
+}
